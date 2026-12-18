@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: draftly-ajaia-assessment
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm install --prefix server && npm install --prefix client && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: draftly-data
+      mountPath: /var/data
+      sizeGB: 1
